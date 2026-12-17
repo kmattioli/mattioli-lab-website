@@ -41,9 +41,11 @@ user_groups:
   - Principal Investigators
 ---
 
-Kaia is an incoming Assistant Professor in the
+Kaia is an Assistant Professor in the
 [Department of Integrative Biology](https://clas.ucdenver.edu/integrative-biology/) at the
-[University of Colorado Denver](https://www.ucdenver.edu/). She earned her PhD at Harvard
+[University of Colorado Denver](https://www.ucdenver.edu/) and a member of the
+[University of Colorado Cancer Center](https://medschool.cuanschutz.edu/colorado-cancer-center)
+on the [Anschutz Medical Campus](https://www.cuanschutz.edu/). She earned her PhD at Harvard
 University in the [Biological and Biomedical Sciences Program](https://bbsphd.hms.harvard.edu/),
 where she used high-throughput methods to study the function of long non-coding RNAs with
 [John Rinn](https://www.lncrna.io/) and [Marta Melé](https://www.bsc.es/mele-marta). She then

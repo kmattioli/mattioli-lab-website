@@ -9,7 +9,7 @@ sections:
       title: Meet the team
       subtitle: People
       text: |
-        We're a brand new lab opening October 1, 2026 at the University of Colorado
+        We're a brand new lab that opened October 1, 2026 at the University of Colorado
         Denver. If you're interested in joining a vibrant, supportive, hybrid
         experimental-computational lab in the heart of downtown Denver, please reach out!
     design:
