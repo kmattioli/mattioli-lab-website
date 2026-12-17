@@ -657,7 +657,7 @@ a:hover { color: var(--lead-hi); }
 //  PEOPLE — two-column PI bio (portrait + mono contacts | name/role/bio)
 // =============================================================================
 .ml-people__group {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--ml-ink-mute); font-weight: 600; margin: clamp(28px,4vw,44px) 0 18px;
 }
 .pi {

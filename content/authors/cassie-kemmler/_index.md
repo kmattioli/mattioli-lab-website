@@ -12,7 +12,7 @@ role: Professional Research Assistant
 # Social / academic links (optional)
 social: []
 
-# email: ''
+email: 'cassie.kemmler@ucdenver.edu'
 
 # People-page grouping
 user_groups:
