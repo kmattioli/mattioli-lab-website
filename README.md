@@ -39,7 +39,11 @@ The live site is hosted on **GitHub Pages** and deploys **automatically**:
 
 A GitHub Action (`.github/workflows/publish.yaml`) builds the site and deploys it
 every time `main` changes. You don't run anything by hand. You can watch a deploy
-under the repo's **Actions** tab.
+under the repo's **Actions** tab. The live site is at **https://mattioli-lab.org**
+(custom domain, set in `static/CNAME` and `baseURL` in `config/_default/hugo.yaml`).
+
+> If a change doesn't show up after the deploy finishes, **hard-refresh**
+> (Cmd+Shift+R / Ctrl+Shift+R): GitHub Pages lets browsers cache pages for ~10 minutes.
 
 You can edit files three ways, whichever you prefer:
 - **On github.com** — open a file, click the ✏️ pencil, edit, and "Commit changes"
@@ -84,17 +88,24 @@ People are driven by "author" pages under `content/authors/`. The PI is
 into that person's folder, e.g. `content/authors/admin/avatar.webp`. It's matched by
 the word *avatar* and auto-cropped to a square — no other change needed.
 
+For a consistent look, headshots are **black & white**, roughly square, and framed
+from just above the head to mid-chest (see `admin/avatar.webp` and
+`cassie-kemmler/avatar.webp`). ~800×800 px is plenty.
+
 **Useful fields in an author file:**
 - `title` — the displayed name (e.g. `Kaia Mattioli`).
 - `degree` — appended after the name on the People page (e.g. `Ph.D.` →
   "Kaia Mattioli, Ph.D.").
 - `linktitle` — how the name appears **in publication author lists** (e.g.
   `Mattioli K`, which renders **bold**).
-- `role`, `organizations`, `social`, `email`.
+- `role`, `organizations`, `social`.
+- `email` — shown under the photo as `name [at] ucdenver [dot] edu` (spam-resistant)
+  and linked as a `mailto:`.
 
 **To add a lab member:**
-1. Create `content/authors/<firstname-lastname>/_index.md` (copy `admin`'s file as
-   a starting point).
+1. Create `content/authors/<firstname-lastname>/_index.md` (copy
+   `content/authors/cassie-kemmler/_index.md` as a starting point — it's a simpler
+   lab-member example than `admin`).
 2. Set `user_groups:` to `- Lab Members` (the People page already shows that group).
 3. Add their `avatar.*` image in the same folder.
 
@@ -128,7 +139,9 @@ url_source: "https://pubmed.ncbi.nlm.nih.gov/XXXXXXXX/"   # the "Read →" / tit
 - `featured: true` surfaces a paper in the home "Selected publications" list.
 - On the Publications page, the **title and the "Read →" link** both point to
   `url_source` (PubMed or DOI). If you omit `url_source`, there's simply no link.
-- Listing Kaia as `admin` (not `Mattioli K`) is what makes her name bold and linked.
+- Listing Kaia as `admin` (not `Mattioli K`) is what makes her name bold.
+- Author names are plain text, not links (set by the override in
+  `layouts/partials/page_metadata_authors.html`).
 
 > Tip: you can also bulk-import from a `.bib` file with the
 > [Academic File Converter](https://github.com/GetRD/academic-file-converter)
@@ -175,9 +188,12 @@ The full text of the news item goes here.
 
 **File:** `content/contact/index.md`
 
-- `openings` block — the "Get in touch" intro plus the **Current openings** card.
-  Set `hiring: true/false` to toggle the "Now hiring" badge, and edit the
-  `opening:` text for the current position.
+- `openings` block — the "Get in touch" intro plus an optional **Current openings**
+  card. The card only appears when the block has an `opening:` field; with none,
+  the intro text spans the full width. It's currently hidden (the PRA position was
+  filled) — the old text is kept, commented out, in the file. **To post an opening:**
+  uncomment the `opening:` lines, edit the text, and set `hiring: true` to show the
+  "Now hiring" badge.
 - "Who we're recruiting" — three accent-colored cards (raw HTML in a `markdown`
   block). Edit the text inside each `<div class="ml-role …">`.
 - "Where to find us" — the campus photo, the embedded map, and the address.
@@ -197,9 +213,10 @@ The full text of the news item goes here.
 
 ## Adding images the right way
 
-The site is served from a **sub-path** (`…github.io/mattioli-lab-website/`), so a
-hard-coded path like `/img/photo.jpg` will **break** (it points above the site).
-Use one of these two safe patterns:
+The site is served at the domain root (`https://mattioli-lab.org/`), but it was
+originally set up under a GitHub Pages sub-path, and these patterns keep images
+working either way (e.g. if the custom domain ever lapses). Avoid hard-coded
+`/img/…` paths and use one of these two patterns:
 
 1. **Best for block images & headshots — put it in `assets/media/`** and reference
    it by filename. Hugo rewrites the URL correctly. Examples:
@@ -210,7 +227,7 @@ Use one of these two safe patterns:
    it **relatively** as `../img/your-file.jpg` (note the `../`, not `/img/…`).
    This is how the campus photo and the divider graphics work.
 
-If a new image shows up locally but is missing on the live site, it's almost always
+If a new image shows up locally but is missing on the live site, it's usually
 a `/img/…` path that should be `../img/…` (in Markdown) or moved into
 `assets/media/` (for blocks).
 
