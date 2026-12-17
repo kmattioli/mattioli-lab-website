@@ -43,7 +43,7 @@ user_groups:
 
 Kaia is an Assistant Professor in the
 [Department of Integrative Biology](https://clas.ucdenver.edu/integrative-biology/) at the
-[University of Colorado Denver](https://www.ucdenver.edu/) and a member of the
+[University of Colorado Denver](https://www.ucdenver.edu/) and a Mentored Member of the
 [University of Colorado Cancer Center](https://medschool.cuanschutz.edu/colorado-cancer-center)
 on the [Anschutz Medical Campus](https://www.cuanschutz.edu/). She earned her PhD at Harvard
 University in the [Biological and Biomedical Sciences Program](https://bbsphd.hms.harvard.edu/),
