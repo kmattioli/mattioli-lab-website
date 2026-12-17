@@ -8,7 +8,7 @@ sections:
     content:
       title: Get in touch
       subtitle: Join us
-      hiring: true
+      hiring: false
       text: |
         Interested in _joining the lab_? We're brand new and recruiting at multiple
         levels. If you're interested, reach out to Kaia directly. Kaia is committed to
@@ -19,10 +19,12 @@ sections:
         experimental-computational biologists.
 
         **Email:** [kaia.mattioli [at] ucdenver [dot] edu](mailto:kaia.mattioli@ucdenver.edu)
-      opening: |
-        We are recruiting a **Professional Research Assistant** (technician) with experience
-        in molecular biology. This is a unique opportunity to help start a lab from the
-        ground up! Junior and senior candidates are both welcome to apply; we hope to find someone who is interested in a 2-year+ position. Apply [here](https://cu.taleo.net/careersection/2/jobdetail.ftl?job=40363&lang=en).
+      # "Current openings" card: hidden while there's no `opening:` field. To post a
+      # new position, uncomment the lines below (and set `hiring: true` for the badge).
+      # opening: |
+      #   We are recruiting a **Professional Research Assistant** (technician) with experience
+      #   in molecular biology. This is a unique opportunity to help start a lab from the
+      #   ground up! Junior and senior candidates are both welcome to apply; we hope to find someone who is interested in a 2-year+ position. Apply [here](https://cu.taleo.net/careersection/2/jobdetail.ftl?job=40363&lang=en).
 
   - block: markdown
     content:

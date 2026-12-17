@@ -806,3 +806,6 @@ a:hover { color: var(--lead-hi); }
 
 // keep the original starter tweaks
 .cta-group { justify-content: center; }
+
+// "Join us" block with no openings card: prose spans one column at a readable width.
+.ml-join.ml-join--solo { grid-template-columns: 1fr; .ml-join__text { max-width: 820px; } }

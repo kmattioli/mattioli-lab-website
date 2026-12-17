@@ -1,9 +1,12 @@
-{{/* Mattioli Lab "Join us" — prose + a "Current openings" card with CU Denver. */}}
+{{/* Mattioli Lab "Join us" — prose + a "Current openings" card with CU Denver.
+     The card only renders when the block has an `opening:` field; without one the
+     prose spans the full width. */}}
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $cu := resources.Get "media/cu-denver-mark.png" }}
 
-<div class="ml-join">
+{{ $opening := $block.content.opening }}
+<div class="ml-join{{ if not $opening }} ml-join--solo{{ end }}">
   {{ partial "ml-scatter.html" . }}
   <div class="ml-join__text">
     <div class="ml-shead">
@@ -14,6 +17,7 @@
     {{ with $block.content.text }}<div class="ml-feature__body">{{ . | $page.RenderString | emojify }}</div>{{ end }}
   </div>
 
+  {{ with $opening }}
   <div class="ml-join__aside">
     <div class="ml-opening">
       <div class="ml-opening__accent"></div>
@@ -21,11 +25,12 @@
         <span class="ml-opening__label"><span class="ml-opening__chip"></span>Current openings</span>
         {{ if $block.content.hiring }}<span class="ml-opening__badge">Now hiring</span>{{ end }}
       </div>
-      {{ with $block.content.opening }}<div class="ml-opening__body">{{ . | $page.RenderString }}</div>{{ end }}
+      <div class="ml-opening__body">{{ . | $page.RenderString }}</div>
       <div class="ml-opening__foot">
         <span class="ml-opening__based">Position based at</span>
         {{ with $cu }}<img src="{{ .RelPermalink }}" alt="University of Colorado Denver" class="ml-opening__cu" loading="lazy">{{ end }}
       </div>
     </div>
   </div>
+  {{ end }}
 </div>
