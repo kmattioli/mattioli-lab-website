@@ -7,7 +7,7 @@ linktitle: Kemmler C
 first_name: Cassie
 last_name: Kemmler
 
-role: "[Role — e.g. Lab Manager / Research Assistant]"
+role: Professional Research Assistant
 
 # Social / academic links (optional)
 social: []
@@ -19,5 +19,6 @@ user_groups:
   - Lab Members
 ---
 
-[Bio placeholder] Cassie joined the Mattioli Lab in October 2026. A short paragraph about
-her background, what she works on in the lab, and maybe a fun fact goes here.
+Cassie joined the Mattioli Lab as a Professional Research Assistant in October 2026. She is
+leading the build out of our brand new lab and working on perturbing individual TF isoforms in
+cells to identify their roles in gene regulatory networks.
